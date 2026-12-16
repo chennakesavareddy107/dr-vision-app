@@ -1,0 +1,4 @@
+experiment_id,description,model,loss,image_size,augmentation,sampler,ordinal_loss,staged,best_val_accuracy,best_qwk,best_macro_f1,best_weighted_f1,best_epoch,training_time_min
+E01_convnext_only,"ConvNeXtV2 only, CE",convnext_only[tiny/-],ce,384,basic,False,False,True,0.8897876643073812,0.9234643985282428,0.7058379974853054,0.8837244431469583,13,29.215849578380585
+E02_swin_only,"Swin only, CE",swin_only[-/tiny],ce,384,basic,False,False,True,0.8857431749241659,0.918011783874872,0.700496616292536,0.8804564369509712,19,29.38081440130869
+E03_hybrid_ce,"Hybrid gated, CE",hybrid[tiny/tiny],ce,384,basic,False,False,True,0.8837209302325582,0.922426809420162,0.6718298696203298,0.8740127260767077,12,47.01373136838277

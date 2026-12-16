@@ -1,0 +1,7 @@
+class,all,train,val
+0 No DR,1805,1186,619
+1 Mild,370,296,74
+2 Moderate,999,800,199
+3 Severe,193,155,38
+4 Proliferative DR,295,236,59
+TOTAL,3662,2673,989

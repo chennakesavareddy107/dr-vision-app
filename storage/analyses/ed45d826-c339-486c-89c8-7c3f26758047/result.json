@@ -1,0 +1,106 @@
+{
+  "analysis_id": "ed45d826-c339-486c-89c8-7c3f26758047",
+  "timestamp": "2026-10-20 15:00:27",
+  "filename": "Fundus_-_diabetic_retinopathy.png",
+  "original_image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/root/original.png",
+  "image_width": 250,
+  "image_height": 212,
+  "file_size_bytes": 70361,
+  "predicted_grade": 2,
+  "predicted_short_name": "Moderate",
+  "predicted_display_name": "Moderate Non-Proliferative Diabetic Retinopathy",
+  "predicted_description": "More than microaneurysms but less than severe NPDR (cotton wool spots, hard exudates).",
+  "confidence": 0.992065966129303,
+  "confidence_percentage": 99.21,
+  "probabilities": [
+    {
+      "grade": 0,
+      "short_name": "No DR",
+      "display_name": "No Diabetic Retinopathy",
+      "description": "No signs of diabetic retinopathy detected in the fundus examination.",
+      "probability": 0.00010603426198940724,
+      "percentage": 0.01
+    },
+    {
+      "grade": 1,
+      "short_name": "Mild",
+      "display_name": "Mild Non-Proliferative Diabetic Retinopathy",
+      "description": "Microaneurysms only. Early retinal vascular changes requiring regular monitoring.",
+      "probability": 0.007584047503769398,
+      "percentage": 0.76
+    },
+    {
+      "grade": 2,
+      "short_name": "Moderate",
+      "display_name": "Moderate Non-Proliferative Diabetic Retinopathy",
+      "description": "More than microaneurysms but less than severe NPDR (cotton wool spots, hard exudates).",
+      "probability": 0.992065966129303,
+      "percentage": 99.21
+    },
+    {
+      "grade": 3,
+      "short_name": "Severe",
+      "display_name": "Severe Non-Proliferative Diabetic Retinopathy",
+      "description": "Severe NPDR (4-2-1 rule: hemorrhages in all 4 quadrants, venous beading, or IRMA).",
+      "probability": 2.301397944393102e-05,
+      "percentage": 0.0
+    },
+    {
+      "grade": 4,
+      "short_name": "Proliferative DR",
+      "display_name": "Proliferative Diabetic Retinopathy",
+      "description": "Neovascularization and/or vitreous/preretinal hemorrhage. Urgent ophthalmologist care indicated.",
+      "probability": 0.00022090988932177424,
+      "percentage": 0.02
+    }
+  ],
+  "preprocessing_stages": [
+    {
+      "stage_id": "01_original",
+      "name": "1. Original Fundus",
+      "description": "Uploaded retinal fundus image preserving full color spectrum.",
+      "image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/preprocessing/01_original.png"
+    },
+    {
+      "stage_id": "02_fov_crop",
+      "name": "2. FOV Crop & Square Pad",
+      "description": "Automatic retina boundary detection removing irrelevant black borders.",
+      "image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/preprocessing/02_fov_crop.png"
+    },
+    {
+      "stage_id": "03_resized",
+      "name": "3. Geometric Resizing",
+      "description": "Bilinear/area resampling to exact model input size (384x384).",
+      "image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/preprocessing/03_resized.png"
+    },
+    {
+      "stage_id": "04_ben_graham",
+      "name": "4. Ben Graham Illumination",
+      "description": "Gaussian local-mean subtraction normalizing lighting and enhancing vessel contrast.",
+      "image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/preprocessing/04_ben_graham.png"
+    },
+    {
+      "stage_id": "05_circular_mask",
+      "name": "5. Inscribed Circular Mask",
+      "description": "Retinal field boundary isolation suppressing perimeter noise.",
+      "image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/preprocessing/05_circular_mask.png"
+    },
+    {
+      "stage_id": "06_final_input",
+      "name": "6. Final Model Input",
+      "description": "Enhanced retinal photograph provided directly to the hybrid backbones.",
+      "image_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/preprocessing/06_final_input.png"
+    }
+  ],
+  "gradcam": {
+    "convnext_heatmap": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/convnext_heatmap.png",
+    "convnext_overlay": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/convnext_overlay.png",
+    "swin_heatmap": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/swin_heatmap.png",
+    "swin_overlay": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/swin_overlay.png",
+    "combined_heatmap": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/combined_heatmap.png",
+    "combined_overlay": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/combined_overlay.png",
+    "comparison": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/images/gradcam/comparison.png",
+    "gate_weight_convnext": 0.504
+  },
+  "report_url": "/api/analysis/ed45d826-c339-486c-89c8-7c3f26758047/report"
+}

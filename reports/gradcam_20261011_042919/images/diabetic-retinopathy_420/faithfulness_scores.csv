@@ -1,0 +1,23 @@
+method,map,deletion_auc,insertion_auc,insertion_minus_deletion
+Grad-CAM,ConvNeXt V2,0.6028,0.9963,0.3935
+XGrad-CAM,ConvNeXt V2,0.6028,0.9963,0.3935
+HiResCAM,ConvNeXt V2,0.6028,0.9963,0.3935
+HiResCAM,Combined,0.6213,0.9962,0.3749
+Grad-CAM,Combined,0.6847,0.997,0.3123
+XGrad-CAM,Combined,0.7251,0.9964,0.2714
+LayerCAM,ConvNeXt V2,0.7719,0.9961,0.2242
+Grad-CAM++,ConvNeXt V2,0.8051,0.9958,0.1907
+Grad-CAM++,Combined,0.8973,0.996,0.0987
+Grad-CAM,Swin,0.9257,0.9946,0.0689
+Random map (reference),-,0.8903,0.9416,0.0512
+Score-CAM,ConvNeXt V2,0.9434,0.9843,0.0409
+HiResCAM,Swin,0.9597,0.9942,0.0345
+LayerCAM,Combined,0.9556,0.9854,0.0298
+Grad-CAM++,Swin,0.9659,0.993,0.0271
+XGrad-CAM,Swin,0.9661,0.9929,0.0268
+Score-CAM,Combined,0.9625,0.9879,0.0254
+Score-CAM,Swin,0.9759,0.9931,0.0172
+Eigen-CAM,Swin,0.9764,0.9772,0.0008
+LayerCAM,Swin,0.9768,0.9766,-0.0001
+Eigen-CAM,ConvNeXt V2,0.9719,0.9704,-0.0015
+Eigen-CAM,Combined,0.9755,0.9602,-0.0154

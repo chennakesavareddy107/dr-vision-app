@@ -1,0 +1,5 @@
+task,split,TTA,accuracy,balanced_acc,macro_f1,auc
+binary,val,False,0.9889,0.9868,0.9881,0.9996
+binary,val,True,0.9879,0.9854,0.987,0.9995
+three_class,val,False,0.9343,0.8318,0.8497,0.9793
+three_class,val,True,0.9302,0.8159,0.8365,0.9811

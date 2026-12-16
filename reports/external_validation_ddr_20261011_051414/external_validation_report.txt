@@ -1,0 +1,29 @@
+EXTERNAL VALIDATION ON DDR (generated automatically; all values measured)
+Generated: 2026-10-11 05:14:14
+
+Model: Hybrid (best) | checkpoint: /content/drive/MyDrive/Diabetic_Retinopathy_Hybrid_ConvNeXtV2_Swin/checkpoints/best_hybrid_model.pth
+Architecture: hybrid (tiny/tiny), 384 px, 57.2M parameters
+Training data: APTOS 2019 only. The model was NOT trained, fine-tuned or threshold-tuned on DDR.
+
+Dataset: DDR via Kaggle (mariaherrerot/ddrdataset); images evaluated: 12522 (ungradable grade 5 excluded: True; ungradable found: 0)
+Subset limit per class: None
+
+Five-class results (95% bootstrap CI)
+  Accuracy      : 0.6171 [0.609, 0.625]
+  QWK           : 0.5691 [0.556, 0.583]
+  Macro F1      : 0.3837 [0.369, 0.396]
+  Weighted F1   : 0.5544
+  Macro AUC     : 0.8041
+Referable DR (grade >= 2)
+  Sensitivity   : 0.3964 [0.384, 0.409]
+  Specificity   : 0.9932 [0.991, 0.995]
+  AUC           : 0.9035
+Internal APTOS validation accuracy stored in the checkpoint: 0.8868 (optimistic: best epoch chosen on that set)
+Calibration on DDR: ECE 0.3138 before, 0.0686 after a temperature (T=4.579) fitted on half of DDR and tested on the other half (post-hoc, uses DDR labels)
+
+Caveats
+- DDR differs from APTOS in cameras, hospitals, population, image quality and class mix; a drop from internal results is expected and is the honest estimate for new data.
+- DDR labels contain noise, especially between neighbouring grades.
+- Results from one dataset and one trained model do not establish clinical performance. This is a research prototype and not a medical device.
+
+Citation for the dataset: Li T, Gao Y, Wang K, Guo S, Liu H, Kang H. Diagnostic assessment of deep learning algorithms for diabetic retinopathy screening. Information Sciences 2019;501:511-522.

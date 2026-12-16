@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DR Vision — Analysis Results</title>
+  <meta name="description"
+    content="Detailed diagnostic results, preprocessing pipeline verification, and Grad-CAM interpretability for retinal fundus analysis.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Top Navigation — unchanged -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="/" class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="24" height="24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M2.05 12a10.98 10.98 0 0 1 19.9 0 10.98 10.98 0 0 1-19.9 0Z"></path>
+          </svg>
+        </div>
+        <span class="brand-text">DR Vision</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/" class="btn btn-outline btn-sm">Upload Image</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+       Main Results — wrapped in .rp for the redesigned CSS scope
+       All element IDs are preserved exactly so results.js works unchanged
+       ================================================================ -->
+  <main class="rp container">
+
+    <!-- Page heading & download -->
+    <div class="rp-head">
+      <div>
+        <p class="rp-crumb"><a href="/">DR Vision</a> / Analysis Results</p>
+        <h1>Screening Result</h1>
+      </div>
+    </div>
+
+    <!-- File metadata row -->
+    <dl class="rp-meta">
+      <div>
+        <dt>Analysis ID</dt>
+        <dd id="meta-analysis-id">Loading…</dd>
+      </div>
+      <div>
+        <dt>Timestamp</dt>
+        <dd id="meta-timestamp">--</dd>
+      </div>
+      <div>
+        <dt>Source file</dt>
+        <dd id="meta-filename">--</dd>
+      </div>
+      <div>
+        <dt>Resolution</dt>
+        <dd id="meta-dimensions">--</dd>
+      </div>
+    </dl>
+
+    <!-- Result: image + grade + scale -->
+    <div class="rp-result">
+      <figure class="rp-photo">
+        <img id="orig-img" class="pred-original-img" alt="Original Fundus Image">
+        <figcaption>Original uploaded fundus photograph</figcaption>
+      </figure>
+
+      <div>
+        <p class="rp-label">DR grade (ICDR scale)</p>
+        <div id="grade-badge" class="pred-grade-badge">--</div>
+        <h2 id="pred-class-name" class="pred-title">Evaluating…</h2>
+        <p id="pred-confidence" class="pred-confidence">Model Probability: --%</p>
+        <p id="pred-desc" class="pred-desc">--</p>
+
+        <!-- Severity scale — JS sets .on on the matching <li> -->
+        <ol class="rp-scale" id="severity-scale">
+          <li data-grade="0"><b>0</b>No DR</li>
+          <li data-grade="1"><b>1</b>Mild</li>
+          <li data-grade="2"><b>2</b>Moderate</li>
+          <li data-grade="3"><b>3</b>Severe</li>
+          <li data-grade="4"><b>4</b>Proliferative</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Five-class probability distribution -->
+    <div class="rp-sec">
+      <h2>Five-Class Probability Distribution
+        <span class="rp-tag">Softmax</span>
+      </h2>
+      <p class="rp-sub">Exact softmax probabilities produced by the hybrid ConvNeXt V2 + Swin Transformer classifier.
+      </p>
+      <div id="probabilities-container" class="prob-list">
+        <!-- Populated by results.js -->
+      </div>
+    </div>
+
+    <!-- Preprocessing pipeline -->
+    <div class="rp-sec">
+      <h2>Preprocessing Pipeline
+        <span class="rp-tag">Click to enlarge</span>
+      </h2>
+      <p class="rp-sub">Actual transformations executed on this retinal photograph matching model training.</p>
+      <div id="preprocessing-grid" class="preproc-grid">
+        <!-- Populated by results.js -->
+      </div>
+    </div>
+
+    <!-- Grad-CAM -->
+    <div class="rp-sec">
+      <h2>Explainable AI — Grad-CAM Evidence
+        <span id="gate-weight-badge" class="rp-tag" style="display:none;">Gated Fusion</span>
+      </h2>
+      <p class="rp-sub">
+        Gradient-weighted Class Activation Mapping computed from the predicted class across ConvNeXt V2 and Swin
+        Transformer backbones.
+      </p>
+
+      <!-- Comparison banner -->
+      <div class="rp-wide">
+        <img id="gradcam-comparison" class="comparison-banner" alt="Comparative Grad-CAM Overview">
+      </div>
+
+      <!-- Per-branch grid -->
+      <div class="gradcam-grid">
+
+        <!-- ConvNeXt V2 -->
+        <div class="gradcam-item">
+          <div class="gradcam-view-header">
+            <span>ConvNeXt V2 Branch</span>
+            <span>CNN Stage 4</span>
+          </div>
+          <div class="gradcam-pair">
+            <img id="cam-cnn-heat" class="gradcam-sub-img" alt="ConvNeXt Heatmap">
+            <img id="cam-cnn-over" class="gradcam-sub-img" alt="ConvNeXt Overlay">
+          </div>
+          <div class="gradcam-caption-row">
+            <span>Heatmap</span>
+            <span>Overlay on Retina</span>
+          </div>
+        </div>
+
+        <!-- Swin Transformer -->
+        <div class="gradcam-item">
+          <div class="gradcam-view-header">
+            <span>Swin Transformer Branch</span>
+            <span>Self-Attention Stage 4</span>
+          </div>
+          <div class="gradcam-pair">
+            <img id="cam-swin-heat" class="gradcam-sub-img" alt="Swin Heatmap">
+            <img id="cam-swin-over" class="gradcam-sub-img" alt="Swin Overlay">
+          </div>
+          <div class="gradcam-caption-row">
+            <span>Heatmap</span>
+            <span>Overlay on Retina</span>
+          </div>
+        </div>
+
+        <!-- Combined -->
+        <div class="gradcam-item">
+          <div class="gradcam-view-header">
+            <span>Combined Hybrid Representation</span>
+            <span id="gate-stat">Gate-Weighted</span>
+          </div>
+          <div class="gradcam-pair">
+            <img id="cam-comb-heat" class="gradcam-sub-img" alt="Combined Heatmap">
+            <img id="cam-comb-over" class="gradcam-sub-img" alt="Combined Overlay">
+          </div>
+          <div class="gradcam-caption-row">
+            <span>Combined Heatmap</span>
+            <span>Combined Overlay</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer row: notice + download actions -->
+    <div class="rp-foot">
+      <p class="rp-notice">
+        This report was generated by DR Vision, a deep learning research tool.
+        Results are computer-assisted estimates and do <strong>not</strong> constitute a medical diagnosis.
+        Diagnosis and treatment must be performed by a qualified ophthalmologist.
+      </p>
+      <div class="rp-actions">
+        <a id="btn-bottom-download" href="#" class="rp-btn rp-btn-solid" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"
+            style="vertical-align:-2px;margin-right:5px">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>Download PDF Report
+        </a>
+        <a href="/" class="rp-btn">Analyse Another Image</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal for Full-Size Image Preview — unchanged -->
+  <div id="image-modal" class="modal">
+    <div class="modal-content">
+      <button type="button" id="modal-close" class="modal-close">&times;</button>
+      <img id="modal-img" class="modal-img" alt="Enlarged View">
+      <div id="modal-caption" class="modal-caption"></div>
+    </div>
+  </div>
+
+  <!-- Footer — unchanged -->
+  <footer class="footer">
+    <div class="container footer-content" style="justify-content: center;">
+      <span>&copy; 2026 DR Vision</span>
+    </div>
+  </footer>
+
+  <script src="/js/results.js"></script>
+</body>
+
+</html>

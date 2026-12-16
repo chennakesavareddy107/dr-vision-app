@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DR Vision — Diabetic Retinopathy Grading</title>
+  <meta name="description"
+    content="Academic retinal fundus image analysis and diabetic retinopathy grading using a hybrid ConvNeXt V2 + Swin Transformer deep learning architecture.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="navbar">
+    <div class="container nav-content">
+      <a href="/" class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" width="24" height="24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M2.05 12a10.98 10.98 0 0 1 19.9 0 10.98 10.98 0 0 1-19.9 0Z"></path>
+          </svg>
+        </div>
+        <span class="brand-text">DR Vision</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="/" class="active">Upload Image</a></li>
+        <li>
+
+
+
+    </div>
+    </li>
+    </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">Diabetic Retinopathy Grading</h1>
+      <p class="page-subtitle">
+        Upload a digital retinal fundus photograph to perform 5-class grading, examine intermediate preprocessing
+        transformations, and generate genuine Grad-CAM visual evidence.
+      </p>
+    </header>
+
+    <!-- Error Alert Banner -->
+    <div id="error-alert" class="alert alert-danger" style="display: none;">
+      <svg class="alert-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div id="error-message">An error occurred.</div>
+    </div>
+
+    <!-- Upload Card -->
+    <section class="card">
+      <h2 class="card-title">Select Retinal Fundus Photograph</h2>
+      <p class="card-subtitle">Supported formats: JPG, JPEG, PNG, WEBP. Ensure fundus disc and vasculature are clearly
+        visible.</p>
+
+      <!-- Drag & Drop Zone -->
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file-input" class="file-input" accept="image/jpeg,image/png,image/webp">
+        <div class="dropzone-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" width="40" height="40">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <p class="dropzone-title">Drag & drop your retinal image here</p>
+        <p class="dropzone-text">or <span style="color: var(--primary); text-decoration: underline;">browse from your
+            computer</span></p>
+        <p class="dropzone-formats">JPG, PNG or WEBP (Max 25 MB)</p>
+      </div>
+
+      <!-- Image Preview Section -->
+      <div id="preview-card" class="preview-card">
+        <div class="preview-grid">
+          <img id="preview-img" class="preview-thumb" alt="Retinal Fundus Preview">
+          <div class="preview-details">
+            <span id="preview-filename" class="preview-filename">filename.png</span>
+            <span id="preview-meta" class="preview-meta">0 &times; 0 px &bull; 0 KB</span>
+          </div>
+          <div class="preview-actions">
+            <button type="button" id="btn-remove" class="btn btn-outline btn-sm">Change Image</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button & Spinner -->
+      <div style="margin-top: 1.5rem; display: flex; justify-content: center; align-items: center;">
+        <button type="button" id="btn-analyze" class="btn btn-primary btn-lg" disabled>
+          Analyze Image
+        </button>
+      </div>
+
+      <div id="progress-indicator" class="progress-bar">
+        <span class="spinner"></span>
+        <span class="progress-text">Executing preprocessing, model inference & Grad-CAM...</span>
+      </div>
+      </div>
+
+
+    </section>
+
+
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content" style="justify-content: center;">
+      <span></span>
+    </div>
+  </footer>
+
+  <script src="/js/upload.js"></script>
+</body>
+
+</html>

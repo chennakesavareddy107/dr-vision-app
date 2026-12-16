@@ -1,0 +1,32 @@
+{
+  "checkpoint": "/content/drive/MyDrive/Diabetic_Retinopathy_Hybrid_ConvNeXtV2_Swin/checkpoints/best_hybrid_model.pth",
+  "epoch": 22,
+  "best_accuracy": 0.8867542972699697,
+  "best_qwk": 0.9213975734344286,
+  "model_mode": "hybrid",
+  "cnn_size": "tiny",
+  "swin_size": "tiny",
+  "image_size": 384,
+  "preprocessing": {
+    "crop_border": true,
+    "circular_mask": true,
+    "illumination_norm": true,
+    "clahe": false
+  },
+  "methods": [
+    "gradcam",
+    "gradcam++",
+    "xgradcam",
+    "hirescam",
+    "layercam",
+    "eigencam",
+    "scorecam"
+  ],
+  "primary_method": "gradcam++",
+  "scorecam_topk": 64,
+  "target_class": null,
+  "images": [
+    "/content/gc_inputs/diabetic-retinopathy_420.webp"
+  ],
+  "created": "20261011_042919"
+}

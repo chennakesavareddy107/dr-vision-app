@@ -1,0 +1,3 @@
+model,best_val_accuracy,best_qwk,best_macro_f1,source
+convnext_only[tiny/-],0.8897876643073812,0.9234643985282428,0.7058379974853054,measured here
+swin_only[-/tiny],0.8857431749241659,0.918011783874872,0.700496616292536,measured here

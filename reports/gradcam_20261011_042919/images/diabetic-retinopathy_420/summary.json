@@ -1,0 +1,29 @@
+{
+  "image": "/content/gc_inputs/diabetic-retinopathy_420.webp",
+  "true_label": null,
+  "predicted": 4,
+  "predicted_name": "Proliferative DR",
+  "probabilities": {
+    "No DR": 5.7411493799008895e-06,
+    "Mild": 9.312116162618622e-06,
+    "Moderate": 8.17980762803927e-05,
+    "Severe": 0.012820382602512836,
+    "Proliferative DR": 0.9870827198028564
+  },
+  "runner_up": 3,
+  "gate_weight_on_convnext": 0.5098836421966553,
+  "primary_method": "gradcam++",
+  "best_faithfulness_method": "hirescam",
+  "occlusion_base_probability": 0.9870827198028564,
+  "figures": [
+    "figures/01_overview.png",
+    "figures/02_methods_comparison.png",
+    "figures/03_layer_evolution.png",
+    "figures/04_classwise_evidence.png",
+    "figures/05_contrastive.png",
+    "figures/06_pixel_attribution.png",
+    "figures/07_focus_contours.png",
+    "figures/08_faithfulness.png",
+    "figures/09_summary_sheet.png"
+  ]
+}

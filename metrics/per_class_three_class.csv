@@ -1,0 +1,4 @@
+class,precision,recall,f1,support
+No DR,0.9935,0.9952,0.9944,619
+Moderate (mild+moderate),0.8539,0.9634,0.9053,273
+Severe (severe+proliferative),0.8852,0.5567,0.6835,97

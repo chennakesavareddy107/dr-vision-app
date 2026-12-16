@@ -1,0 +1,21 @@
+BINARY AND 3-CLASS DR CLASSIFICATION ON APTOS (generated automatically; all values measured)
+Generated: 2026-10-11 07:10:31
+Backbone architecture: hybrid tiny/tiny, 384 px, init=five_class, seeds=[42], epochs<=20
+Train / validation images: 2673 / 989; same duplicate-aware split as the 5-class model.
+
+BINARY  classes: ['No DR', 'DR']
+  best variant on validation: dedicated seed 42
+  accuracy 0.9949 | balanced accuracy 0.9954 | macro F1 0.9946 | AUC 0.9993 | sensitivity 0.9973 | specificity 0.9935
+  merged 5-class baseline (no new training): accuracy 0.9889, balanced 0.9868
+  per-class recall: [0.994, 0.997]
+
+THREE_CLASS  classes: ['No DR', 'Moderate (mild+moderate)', 'Severe (severe+proliferative)']
+  best variant on validation: dedicated ensemble + TTA
+  accuracy 0.9434 | balanced accuracy 0.8384 | macro F1 0.8611 | AUC 0.9517 | QWK 0.9269
+  merged 5-class baseline (no new training): accuracy 0.9343, balanced 0.8318
+  per-class recall: [0.995, 0.963, 0.557]
+
+Caveats:
+- The best epoch and best variant were chosen on the validation set, so these accuracies are slightly optimistic unless an internal hold-out was used.
+- Coarser tasks are easier than 5-class grading; compare balanced accuracy, macro F1, sensitivity and specificity, not accuracy alone.
+- Single dataset; no external or clinical validation. Research prototype, not a medical device.

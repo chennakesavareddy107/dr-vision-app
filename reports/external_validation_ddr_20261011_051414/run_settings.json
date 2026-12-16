@@ -1,0 +1,13 @@
+{
+  "checkpoints": {
+    "Hybrid (best)": "/content/drive/MyDrive/Diabetic_Retinopathy_Hybrid_ConvNeXtV2_Swin/checkpoints/best_hybrid_model.pth"
+  },
+  "primary": "Hybrid (best)",
+  "ddr_slug": "mariaherrerot/ddrdataset",
+  "exclude_ungradable": true,
+  "max_per_class": null,
+  "n_images": 12522,
+  "bootstrap": 1000,
+  "created": "20261011_051414",
+  "torch": "2.11.0+cu130"
+}

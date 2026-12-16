@@ -1,0 +1,2 @@
+model,internal_APTOS_val_acc,external_DDR_acc,acc_drop,internal_APTOS_val_qwk,external_DDR_qwk,external_macro_f1,params_M
+Hybrid (best),0.8868,0.6171,0.2697,0.9214,0.5691,0.3837,57.2255

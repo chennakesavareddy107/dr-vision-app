@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Diabetic Retinopathy Screening Report {{ report_no }}</title>
+<style>
+@page{size:A4;margin:0}
+:root{--ink:#19232d;--text:#2c3844;--mute:#657280;--line:#bcc4cc;--fine:#e0e4e8;--tint:#f3f5f7;--navy:#1d3b5c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:9.4pt;line-height:1.4;color:var(--text);font-variant-numeric:tabular-nums}
+.page{width:210mm;height:297mm;padding:14mm 16mm 11mm;display:flex;flex-direction:column;overflow:hidden;page-break-after:always}
+.page:last-child{page-break-after:auto}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:7pt;border-bottom:2pt solid var(--navy)}
+.org{font-size:12.5pt;font-weight:700;color:var(--navy);line-height:1.2}
+.org small{display:block;font-size:8pt;font-weight:400;color:var(--mute);margin-top:2pt}
+.meta{font-size:8pt;color:var(--mute);text-align:right;line-height:1.55}
+.meta b{color:var(--ink);font-weight:600}
+h1{font-size:17pt;font-weight:600;color:var(--ink);letter-spacing:-.01em;margin:12pt 0 9pt}
+h2{font-size:9.8pt;font-weight:700;color:var(--navy);margin:0 0 5pt;padding-bottom:2pt;border-bottom:.6pt solid var(--line)}
+
+.form{width:100%;border-collapse:collapse;border:.7pt solid var(--line);table-layout:fixed}
+.form td{border:.5pt solid var(--line);padding:3pt 6pt 4pt;height:25pt;vertical-align:top;color:var(--ink);font-weight:500;font-size:9pt;overflow:hidden}
+.form td i{display:block;font-style:normal;font-size:7.4pt;font-weight:400;color:var(--mute);margin-bottom:1pt}
+.clip{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.body{display:grid;grid-template-columns:66mm 1fr;gap:0 9mm;margin-top:12pt;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;min-height:0}
+.sec{margin-bottom:12pt}
+
+figure{margin-bottom:10pt}
+.img{background:#14181c;aspect-ratio:1/1;overflow:hidden}
+.img img{width:100%;height:100%;display:block;object-fit:contain}
+.img.cover img{object-fit:cover}
+.img.land{aspect-ratio:3/2}
+figcaption{font-size:8pt;color:var(--mute);margin-top:3pt;line-height:1.3}
+figcaption b{color:var(--ink);font-weight:600}
+
+.find{width:100%;border-collapse:collapse}
+.find td{padding:4.5pt 6pt 4.5pt 0;border-bottom:.5pt solid var(--fine);vertical-align:top;color:var(--ink);font-weight:500}
+.find td:first-child{width:29mm;font-weight:400;color:var(--mute)}
+.find .sub{display:block;font-weight:400;font-size:8.2pt;color:var(--mute)}
+.find td.todo{color:#9aa5b0;font-weight:400}
+
+.impression{border:.9pt solid var(--ink);padding:8pt 10pt}
+.impression p{font-size:10.2pt;font-weight:600;color:var(--ink);line-height:1.4}
+
+.opts{display:grid;gap:5pt;font-size:9pt;color:var(--ink)}
+.opts span{display:flex;gap:7pt;align-items:flex-start}
+.opts span:before{content:"";flex:none;width:8.5pt;height:8.5pt;border:.9pt solid var(--ink);margin-top:1.5pt}
+.lines{margin-top:8pt;font-size:8pt;color:var(--mute)}
+.lines div{height:15pt;border-bottom:.5pt solid var(--line)}
+
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-top:auto;padding-top:16pt}
+.sign div{border-top:.7pt solid var(--ink);padding-top:3pt;font-size:7.8pt;color:var(--mute);line-height:1.35}
+.sign .wide{grid-column:span 2}
+
+footer{display:flex;justify-content:space-between;margin-top:9pt;padding-top:5pt;border-top:.5pt solid var(--fine);font-size:7.6pt;color:var(--mute)}
+
+/* page 2 */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.prob{width:100%;border-collapse:collapse}
+.prob th{text-align:left;font-size:8pt;font-weight:600;color:var(--mute);padding:0 0 3pt;border-bottom:.8pt solid var(--ink)}
+.prob td{padding:4.5pt 0;border-bottom:.5pt solid var(--fine)}
+.prob .g{width:12mm}.prob .n{width:26mm;text-align:right;padding-right:12pt}.prob .b{width:56mm}
+.bar{display:block;height:4.5pt;background:var(--fine)}.bar i{display:block;height:100%;background:#8c98a4}
+.prob tr.hit td{background:var(--tint);color:var(--ink);font-weight:600}
+.prob tr.hit .bar i{background:var(--navy)}
+.small{font-size:8.5pt;color:var(--mute);line-height:1.5}
+.small b{color:var(--ink);font-weight:600}
+.notice{margin-top:auto;border-left:2.5pt solid var(--navy);background:var(--tint);padding:7pt 11pt;font-size:8.2pt;line-height:1.5}
+.notice b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section class="page">
+  <header class="head">
+    <div class="org">{{ facility or 'Hospital / clinic name' }}<small>{{ dept_line or 'Department of Ophthalmology · Address · Telephone' }}</small></div>
+    <div class="meta">Report no. <b>{{ report_no }}</b><br>Date of report <b>{{ report_date }}</b></div>
+  </header>
+
+  <h1>Diabetic Retinopathy Screening Report</h1>
+
+  <table class="form">
+    <colgroup><col style="width:30%"><col style="width:20%"><col style="width:25%"><col style="width:25%"></colgroup>
+    <tr><td colspan="2"><i>Patient name</i>{{ patient.name }}</td><td><i>Patient ID</i>{{ patient.id }}</td><td><i>Date of birth</i>{{ patient.dob }}</td></tr>
+    <tr><td><i>Age / sex</i>{{ patient.age_sex }}</td><td><i>Diabetes type</i>{{ patient.dm_type }}</td><td><i>Duration</i>{{ patient.dm_duration }}</td><td><i>HbA1c</i>{{ patient.hba1c }}</td></tr>
+    <tr><td colspan="2"><i>Referring clinician</i>{{ patient.referrer }}</td><td><i>Eye examined</i>{{ patient.eye }}</td><td><i>Image date</i>{{ patient.image_date }}</td></tr>
+    <tr><td colspan="2"><i>Image file</i><span class="clip">{{ filename_short }}</span></td><td><i>Image size</i>{{ dims }}</td><td><i>Modality</i>Colour fundus photo</td></tr>
+    <tr><td colspan="4"><i>Indication / relevant history</i>{{ patient.history }}</td></tr>
+  </table>
+
+  <div class="body">
+    <div class="col">
+      <figure><div class="img land"><img src="{{ imgs.original }}" alt="Fundus photograph"></div><figcaption><b>Fundus photograph</b></figcaption></figure>
+      <figure><div class="img cover"><img src="{{ imgs.fusion }}" alt="Grad-CAM overlay"></div><figcaption><b>Grad-CAM overlay.</b> Areas that most influenced the grade.</figcaption></figure>
+    </div>
+
+    <div class="col">
+      <div class="sec">
+        <h2>Findings</h2>
+        <table class="find">
+          <tr><td>Image quality</td><td class="todo">Gradable / not gradable</td></tr>
+          <tr><td>Retinopathy grade</td><td>{{ grade_label }} (ICDR {{ grade }})<span class="sub">Computer-assisted, probability {{ confidence }}%. Awaiting clinician verification.</span></td></tr>
+          <tr><td>Macular oedema</td><td class="todo">Absent / present, centre-involving or not</td></tr>
+          <tr><td>Other findings</td><td class="todo">Optic disc, vessels, other pathology</td></tr>
+        </table>
+      </div>
+
+      <div class="sec">
+        <h2>Impression</h2>
+        <div class="impression"><p>{{ impression }}</p></div>
+      </div>
+
+      <div class="sec">
+        <h2>Recommendation</h2>
+        <div class="opts">
+          <span>Routine screening in 12 months</span>
+          <span>Repeat imaging in 6 months</span>
+          <span>Refer to ophthalmology, routine</span>
+          <span>Refer to ophthalmology, urgent</span>
+        </div>
+        <div class="lines"><div>Comments</div><div></div><div></div></div>
+      </div>
+
+      <div class="sign">
+        <div class="wide">Reporting clinician: name, qualification, registration no.</div>
+        <div>Signature</div>
+        <div>Date and time</div>
+      </div>
+    </div>
+  </div>
+
+  <footer><span>Patient ID: {{ patient.id or '____________' }}</span><span>Report {{ report_no }} · Page 1 of 2</span></footer>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page">
+  <header class="head">
+    <div class="org">Diabetic Retinopathy Screening Report<small>Computer-assisted grading detail</small></div>
+    <div class="meta">Report no. <b>{{ report_no }}</b><br>Analysis <b>{{ analysis_id }}</b></div>
+  </header>
+
+  <h2 style="margin-top:16pt">Grade probabilities</h2>
+  <table class="prob">
+    <thead><tr><th class="g">Grade</th><th>Condition</th><th class="n">Probability</th><th></th></tr></thead>
+    {% for p in probs %}
+    <tr{% if p.grade == grade %} class="hit"{% endif %}><td class="g">{{ p.grade }}</td><td>{{ p.label }}</td><td class="n">{{ p.pct_str }}%</td><td class="b"><span class="bar"><i style="width:{{ p.pct }}%"></i></span></td></tr>
+    {% endfor %}
+  </table>
+
+  <h2 style="margin-top:18pt">Where the model looked</h2>
+  <div class="trio">
+    <figure><div class="img cover"><img src="{{ imgs.cnn }}" alt=""></div><figcaption><b>ConvNeXt V2</b><br>Stage 4 feature activation</figcaption></figure>
+    <figure><div class="img cover"><img src="{{ imgs.swin }}" alt=""></div><figcaption><b>Swin Transformer</b><br>Stage 4 token attention</figcaption></figure>
+    <figure><div class="img cover"><img src="{{ imgs.fusion }}" alt=""></div><figcaption><b>Combined</b> (gate {{ gate }})<br>Learned combination of the two</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:14pt">Method and limits</h2>
+  <div class="small">
+    <p><b>Model.</b> ConvNeXt V2 and Swin Transformer hybrid with gated fusion, five classes on the ICDR scale. Images are cropped to the retina, resized to 384 px, contrast-enhanced and masked before grading.</p>
+    <p style="margin-top:3pt"><b>Maps.</b> Warmer colours mean a larger contribution to the grade. They show model attention and are not lesion outlines.</p>
+    <p style="margin-top:3pt"><b>Source file.</b> <span style="overflow-wrap:anywhere">{{ filename_full }}</span></p>
+  </div>
+
+  <div class="notice"><b>Clinical &amp; Research Notice:</b> This report is generated by an academic deep learning screening prototype for decision-support and educational research purposes only. Computer-assisted predictions are statistical estimates and do not constitute a medical diagnosis; final diagnosis and treatment must be performed by a qualified ophthalmologist.</div>
+
+  <footer><span>Patient ID: {{ patient.id or '____________' }}</span><span>Report {{ report_no }} · Page 2 of 2</span></footer>
+</section>
+</body>
+</html>
+

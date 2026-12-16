@@ -1,0 +1,41 @@
+FINAL MODEL REPORT (generated automatically; all values measured)
+Generated: 2026-10-09 05:49:08
+
+Dataset: APTOS 2019 Blindness Detection (Kaggle train set, labelled)
+Number of samples (after verification): 3662
+Train samples: 2673
+Validation samples: 989
+Internal hold-out samples: 0
+Split: stratified, duplicate-group-aware, random_state=42
+
+Model: hybrid[tiny/tiny]  (ConvNeXt V2 + Swin Transformer, gated fusion)  [experiment E04_hybrid_wce]
+Backbones: convnextv2_tiny.fcmae_ft_in22k_in1k / swin_tiny_patch4_window7_224.ms_in22k_ft_in1k
+Input resolution: 384x384
+Preprocessing: {"crop_border": true, "circular_mask": true, "illumination_norm": true, "clahe": false}
+Augmentation: basic
+Loss: weighted_ce | weighted sampler: False | ordinal aux loss: False
+Optimizer: AdamW (head lr 0.001, backbone lr 3e-05, wd 0.0001), grad clip 1.0, AMP
+Scheduler: cosine with 1 warmup epoch(s); staged fine-tuning: True
+
+Best validation accuracy: 0.8868
+Best QWK: 0.9214
+Best Macro F1: 0.6987
+Best Weighted F1: 0.8808
+Macro precision / recall: 0.7588 / 0.6662
+Validation accuracy with TTA: 0.8726 (QWK 0.9116)
+Ensemble accuracy (not the hybrid itself): 0.8837
+Training epochs run: 25 (planned 25)
+Best epoch: 22
+Parameters: total 57.2M
+Inference time: 31.0 ms/image (GPU Tesla T4, batch 1)
+Calibration (temperature fit on half of val, ECE on other half): T=1.712, ECE 0.0928 -> 0.0507
+
+Target >= 90% validation accuracy achieved: NO
+
+Caveats:
+- Epoch and experiment selection used the validation set, so the figures above are optimistically biased unless INTERNAL_TEST_FRACTION > 0 was used.
+- The Kaggle test set has no local labels; no test accuracy exists.
+- Grad-CAM maps do not demonstrate clinical reasoning. This is a research prototype, not a medical device.
+
+Bottleneck analysis for the best run (from measured diagnostics):
+- [minority_classes] recall <0.6 for classes [1, 3, 4]: compare loss_type focal/class_balanced or use_weighted_sampler=True

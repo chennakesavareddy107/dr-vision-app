@@ -1,0 +1,2 @@
+experiment_id,description,model,loss,image_size,augmentation,sampler,ordinal_loss,staged,best_val_accuracy,best_qwk,best_macro_f1,best_weighted_f1,best_epoch,training_time_min,preprocessing
+E04_hybrid_wce,Hybrid + weighted CE,hybrid[tiny/tiny],weighted_ce,384,basic,False,False,True,0.8867542972699697,0.9213975734344286,0.6986739577663978,0.8807966079053955,22,27.84042200644811,"{""crop_border"": true, ""circular_mask"": true, ""illumination_norm"": true, ""clahe"": false}"
